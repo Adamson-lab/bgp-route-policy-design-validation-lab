@@ -1,0 +1,6 @@
+sequenceDiagram
+    participant PeerA as Router A
+    participant PeerB as Router B
+    PeerA->>PeerB: Session reset with GR capability
+    PeerB->>PeerA: Retain forwarding state for stale timer
+    PeerA->>PeerB: Re-establish BGP and refresh routes

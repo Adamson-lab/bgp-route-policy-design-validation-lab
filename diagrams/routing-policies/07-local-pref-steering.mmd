@@ -1,0 +1,4 @@
+flowchart LR
+    IngressA["Peer A (local_pref=200)"] --> Rib["Loc-RIB"]
+    IngressB["Peer B (local_pref=150)"] --> Rib
+    Rib -->|"Preferred outbound"| EgressA["Egress via Peer A"]

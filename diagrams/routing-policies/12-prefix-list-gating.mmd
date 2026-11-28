@@ -1,0 +1,4 @@
+flowchart LR
+    Adv["Advertised Prefix"] --> Check{"In Approved Prefix Set?"}
+    Check -->|Yes| Accept["Permit into Adj-RIB-In"]
+    Check -->|No| Drop["Discard Prefix"]

@@ -1,0 +1,19 @@
+flowchart TB
+    subgraph ControlPlane["Configuration and Governance"]
+        Cfg["config/bgp_policy_defaults.json"]
+        Schema["schema/bgp_route_policy.schema.json"]
+        Doc["scripts/doctor.py"]
+        Rego["policies/bgp_route_policy.rego"]
+    end
+
+    subgraph IaCPlane["Terraform Modules and Stack"]
+        PeerMod["infra/modules/bgp-peer-group"]
+        FilterMod["infra/modules/route-filter-policy"]
+        Stack["infra/stacks/bgp-policy-lab"]
+        PeerMod --> Stack
+        FilterMod --> Stack
+    end
+
+    Doc --> Cfg
+    Doc --> Schema
+    Rego -.->|"Policy rule reference"| PeerMod

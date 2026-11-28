@@ -1,0 +1,4 @@
+flowchart LR
+    Rx["Received Route"] --> Bogon{"RFC1918 / Bogon / Default Leak?"}
+    Bogon -->|Yes| Deny["Deny Route"]
+    Bogon -->|No| Allow["Continue Policy Evaluation"]

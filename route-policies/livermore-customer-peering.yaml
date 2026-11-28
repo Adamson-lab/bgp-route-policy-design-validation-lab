@@ -1,0 +1,7 @@
+policy_id: pol-lvk-cust-65301
+peer_asn: 65301
+peer_role: customer-peering
+policy_action: deny-bogon
+local_pref: 100
+med: 10
+owner_team: peering-ops-us

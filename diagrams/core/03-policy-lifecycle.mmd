@@ -1,0 +1,8 @@
+stateDiagram-v2
+    [*] --> Proposed
+    Proposed --> Validated: validate_policy() passes
+    Proposed --> Rejected: schema or bound check fails
+    Validated --> Compiled: compile_policies() writes tfvars.json
+    Compiled --> Verified: BgpAuditChain.verify() ok
+    Rejected --> [*]
+    Verified --> [*]

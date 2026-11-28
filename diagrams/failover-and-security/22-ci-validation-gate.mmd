@@ -1,0 +1,5 @@
+flowchart LR
+    Push["Git Commit / PR"] --> Doctor["scripts/doctor.py"]
+    Doctor --> Validate["bgpctl.cli validate"]
+    Validate --> Compile["bgpctl.cli compile"]
+    Compile --> Tests["unittest suite"]

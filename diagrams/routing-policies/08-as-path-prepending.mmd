@@ -1,0 +1,4 @@
+flowchart LR
+    Origin["Origin AS"] --> Prepend["Prepend AS Path on Backup Link"]
+    Prepend --> LongerPath["Longer AS_PATH to Backup"]
+    Origin --> DirectPath["Shorter AS_PATH to Primary"]

@@ -1,0 +1,4 @@
+flowchart LR
+    Transit["Transit Peer A"] --> Import["Import Policy"]
+    Import --> Export["Export Policy"]
+    Export -->|"Block transit-to-transit leak"| TransitB["Transit Peer B"]

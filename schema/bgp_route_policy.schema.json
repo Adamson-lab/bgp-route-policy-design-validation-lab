@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BGP Route Policy Manifest",
+  "type": "object",
+  "required": [
+    "policy_id",
+    "peer_asn",
+    "peer_role",
+    "policy_action",
+    "local_pref",
+    "med",
+    "owner_team"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "policy_id": { "type": "string", "minLength": 3, "maxLength": 64 },
+    "peer_asn": { "type": "integer", "minimum": 1, "maximum": 4294967294 },
+    "peer_role": { "enum": ["edge-ingress", "transit-core", "customer-peering"] },
+    "policy_action": { "enum": ["permit-local-pref", "prepend-as-path", "deny-bogon"] },
+    "local_pref": { "type": "integer", "minimum": 10, "maximum": 500 },
+    "med": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+    "owner_team": { "type": "string", "minLength": 2, "maxLength": 64 }
+  }
+}

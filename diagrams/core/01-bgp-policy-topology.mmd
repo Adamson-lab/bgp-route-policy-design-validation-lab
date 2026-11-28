@@ -1,0 +1,27 @@
+flowchart TB
+    subgraph Peers["External and Transit Peers"]
+        EdgePeer["Edge Ingress Peer"]
+        TransitPeer["Transit Core Peer"]
+        CustPeer["Customer Peering"]
+    end
+
+    subgraph PolicyLab["Policy Validation and Compiler"]
+        Manifests["route-policies/*.yaml"]
+        CLI["bgpctl.cli"]
+        Chain["BgpAuditChain"]
+        Manifests --> CLI
+        CLI --> Chain
+    end
+
+    subgraph OutputsAndIaC["Compiled Outputs and Modules"]
+        Gen["generated/*/*.tfvars.json"]
+        Mods["infra/modules/* & infra/stacks/bgp-policy-lab"]
+        Rego["policies/bgp_route_policy.rego"]
+        CLI --> Gen
+        Gen --> Mods
+    end
+
+    EdgePeer --> Manifests
+    TransitPeer --> Manifests
+    CustPeer --> Manifests
+    Rego -.->|"Policy rule reference"| CLI

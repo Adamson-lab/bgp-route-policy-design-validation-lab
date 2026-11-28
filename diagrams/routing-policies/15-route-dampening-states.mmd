@@ -1,0 +1,4 @@
+stateDiagram-v2
+    [*] --> Unsuppressed
+    Unsuppressed --> Dampened: Flap penalty exceeds threshold
+    Dampened --> Unsuppressed: Penalty decays below reuse limit

@@ -1,0 +1,10 @@
+{
+  "min_asn": 1,
+  "max_asn": 4294967294,
+  "default_local_pref": 100,
+  "min_local_pref": 10,
+  "max_local_pref": 500,
+  "max_med_value": 4294967295,
+  "allowed_peer_roles": ["edge-ingress", "transit-core", "customer-peering"],
+  "allowed_actions": ["permit-local-pref", "prepend-as-path", "deny-bogon"]
+}

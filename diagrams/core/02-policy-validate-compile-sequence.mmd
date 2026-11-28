@@ -1,0 +1,16 @@
+sequenceDiagram
+    autonumber
+    participant Eng as Engineer or CI
+    participant CLI as bgpctl.cli
+    participant Chain as BgpAuditChain
+    participant Gen as generated/
+
+    Eng->>CLI: validate route-policies/*.yaml
+    alt Invalid ASN, LOCAL_PREF, MED, role, or action
+        CLI-->>Eng: exit 1 with field errors
+    else Valid BGP policy manifest
+        CLI->>Gen: write sorted tfvars.json
+        CLI->>Chain: append(compiled_bgp_policy)
+        Chain-->>CLI: verified record_hash
+        CLI-->>Eng: exit 0 with compilation summary
+    end

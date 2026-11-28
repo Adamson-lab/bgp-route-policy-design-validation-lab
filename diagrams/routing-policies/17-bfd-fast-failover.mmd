@@ -1,0 +1,5 @@
+sequenceDiagram
+    participant R1 as Edge R1
+    participant R2 as Edge R2
+    R1->>R2: Sub-second BFD control packet
+    R2-->>R1: Missed BFD interval triggers BGP withdraw

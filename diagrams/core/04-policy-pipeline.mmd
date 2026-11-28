@@ -1,0 +1,6 @@
+flowchart LR
+    Yaml["route-policies/*.yaml"] --> Parser["parse_policy_yaml"]
+    Parser --> Validator["validate_policy"]
+    Validator --> Compiler["compile_policies"]
+    Compiler --> Tfvars["generated/*/*.tfvars.json"]
+    Compiler --> Ledger["BgpAuditChain"]

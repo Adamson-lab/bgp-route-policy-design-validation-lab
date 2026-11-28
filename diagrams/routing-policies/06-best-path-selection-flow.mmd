@@ -1,0 +1,8 @@
+flowchart TD
+    A["Candidate BGP Paths"] --> B{"Higher LOCAL_PREF?"}
+    B -->|Yes| C["Select Higher LOCAL_PREF"]
+    B -->|Tie| D{"Shorter AS_PATH?"}
+    D -->|Yes| E["Select Shorter AS_PATH"]
+    D -->|Tie| F{"Lower MED?"}
+    F -->|Yes| G["Select Lower MED"]
+    F -->|Tie| H["Tie-Break by Router ID"]

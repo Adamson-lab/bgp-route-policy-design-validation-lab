@@ -1,0 +1,5 @@
+flowchart LR
+    Peer["External Peer"] --> Count["Count Received Prefixes"]
+    Count --> Limit{"Exceeds max-prefix?"}
+    Limit -->|No| Keep["Keep Session Active"]
+    Limit -->|Yes| TearDown["Clear / Throttle Session"]

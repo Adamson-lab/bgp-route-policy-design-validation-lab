@@ -1,0 +1,5 @@
+flowchart LR
+    Route["Prefix + Origin ASN"] --> ROA{"ROA Validation State"}
+    ROA -->|Valid| HighPref["Prefer Valid Route"]
+    ROA -->|Unknown| NormalPref["Standard Preference"]
+    ROA -->|Invalid| Reject["Reject Invalid Route"]
